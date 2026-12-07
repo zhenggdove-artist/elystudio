@@ -101,3 +101,11 @@
   .ely-public .ely-inner-page{padding-top:106px}
 }
 @media(prefers-reduced-motion:reduce){.ely-reveal,.ely-public .animate-fade-in{animation:none!important}.ely-public *, .ely-header *, .ely-footer *{transition:none!important}}
+
+/* Contact sits in a narrower column than the other page titles. */
+.ely-public .ely-inner-page:has(.ely-reservation-form) .ely-page-title{font-size:clamp(43px,5.6vw,88px)!important;overflow-wrap:anywhere}
+@media(min-width:768px) and (max-width:1023px){
+  .ely-public .ely-inner-page:has(.ely-reservation-form)>div{display:flex;flex-direction:column;gap:48px}
+  .ely-desktop-nav{gap:14px}.ely-nav{gap:12px}
+}
+.ely-footer :focus-visible{outline-color:var(--color-background)}
