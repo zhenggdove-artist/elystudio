@@ -54,11 +54,11 @@ export const Services: React.FC<ServicesProps> = ({ content, setPage }) => {
   };
 
   return (
-    <div className="w-full pt-20 md:pt-32 animate-fade-in">
+    <div className="ely-inner-page w-full pt-20 md:pt-32 animate-fade-in">
 
       {/* Header */}
       <div className="px-6 md:px-12 max-w-[1440px] mx-auto mb-24 md:mb-32">
-        <h1 className="font-display text-4xl md:text-6xl text-primary tracking-wide mb-6">SERVICES</h1>
+        <h1 className="ely-page-title font-display text-primary mb-6">SERVICES</h1>
         <p className="font-serif text-secondary max-w-xl leading-relaxed">
           <span className="md:hidden" style={{ fontSize: mobileTypo.introSize }}>
             {pageContent.introText}
@@ -82,7 +82,7 @@ export const Services: React.FC<ServicesProps> = ({ content, setPage }) => {
                 `}>
                   <div>
                     <h2
-                      className="font-display text-primary leading-tight"
+                      className="ely-service-title font-display text-primary leading-tight"
                       style={{ fontSize: typography.titleSize }}
                     >
                       {service.title}

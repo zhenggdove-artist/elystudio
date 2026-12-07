@@ -90,14 +90,14 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
   }
 
   return (
-    <div className="w-full pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto animate-fade-in">
+    <div className="ely-inner-page w-full pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto animate-fade-in">
       <div className="grid md:grid-cols-12 gap-16 md:gap-24">
         
         {/* Info */}
         <div className="md:col-span-5 space-y-12">
           <div>
             <h2 
-              className="font-display text-primary tracking-widest mb-8"
+              className="ely-page-title font-display text-primary mb-8"
               style={{ fontSize: headerSize }}
             >
               CONTACT
@@ -123,7 +123,7 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
 
         {/* Form */}
         <div className="md:col-span-7">
-          <form onSubmit={handleSubmit} className="space-y-12">
+          <form onSubmit={handleSubmit} className="ely-reservation-form space-y-12">
             
             <div className="grid md:grid-cols-2 gap-12">
               <div className="group relative">

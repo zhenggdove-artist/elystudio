@@ -10,6 +10,7 @@ import { Services } from './pages/Services';
 import { Gallery } from './pages/Gallery'; 
 import { Contact } from './pages/Contact';
 import { Admin } from './pages/Admin';
+import './editorial.css';
 
 // --- MAIN APP COMPONENT ---
 function App() {
@@ -84,7 +85,7 @@ function App() {
       <div className="relative z-10 flex flex-col min-h-screen">
         <NavBar currentPage={page} setPage={setPage} content={content} />
         
-        <main className="flex-grow">
+        <main className={page === Page.ADMIN ? "flex-grow" : "flex-grow ely-public"}>
           {renderPage()}
         </main>
 

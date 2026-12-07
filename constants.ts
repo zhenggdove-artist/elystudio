@@ -5,14 +5,14 @@ export const INITIAL_CONTENT: SiteContent = {
   "logoTitle": "ELY MURAL",
   "logoSubtitle": "Art Studio",
   "globalBackgroundImage": "https://cdn.midjourney.com/00db7648-2d45-4e19-9a60-a7342808684f/0_0.png",
-  "globalBackgroundOpacity": "100",
+  "globalBackgroundOpacity": "0",
   "colors": {
-    "primary": "#3d1010",
-    "secondary": "#343232",
-    "accent": "#264050",
-    "background": "#c2b599",
-    "surface": "#625555",
-    "line": "#E5E5E5"
+    "primary": "#302921",
+    "secondary": "#575047",
+    "accent": "#886647",
+    "background": "#f4f0e8",
+    "surface": "#e5ded1",
+    "line": "#cfc5b5"
   },
   "siteTitle": "ELY MURAL",
   "heroSubtitle": "人與空間互動的關係，一直是我們探索的課題。",
@@ -20,15 +20,15 @@ export const INITIAL_CONTENT: SiteContent = {
   "heroDescription": "透過光影與肌理的互動，讓空間不再是冰冷平滑的場域。\n讓每一個角度都映照著家的溫度。",
   "heroImage": "",
   "heroSettings": {
-    "titleFontSize": "12px",
+    "titleFontSize": "22px",
     "titleVerticalOffset": "0px",
-    "subtitleFontSize": "12px",
+    "subtitleFontSize": "14px",
     "subtitleVerticalOffset": "0px",
     "buttonVerticalOffset": "32px",
-    "imageScale": "110",
-    "imagePositionY": "0",
+    "imageScale": "100",
+    "imagePositionY": "50",
     "imagePositionX": "50",
-    "featheringIntensity": "100",
+    "featheringIntensity": "0",
     "overlayOpacity": "0"
   },
   "philosophyTitle": "PHILOSOPHY",
@@ -41,8 +41,8 @@ export const INITIAL_CONTENT: SiteContent = {
     "travel": "$8/km + $2500/日 (雙北以外地區)"
   },
   "serviceTypography": {
-    "titleSize": "14px",
-    "priceSize": "9px",
+    "titleSize": "30px",
+    "priceSize": "16px",
     "descriptionSize": "14px"
   },
   "globalTypography": {
@@ -129,25 +129,25 @@ export const INITIAL_CONTENT: SiteContent = {
       "caption": ""
     }
   ],
-  "galleryLayout": "single",
+  "galleryLayout": "masonry",
   "formspreeId": "xeoylpkj",
   "mobileGalleryLayout": "single",
   "galleryTextPosition": "bottom",
   "galleryTypography": {
     "captionSize": "14px",
-    "mobileCaptionSize": "6px",
-    "spacing": "300px",
-    "mobileSpacing": "50px"
+    "mobileCaptionSize": "13px",
+    "spacing": "24px",
+    "mobileSpacing": "24px"
   },
   "servicesLayout": "cards",
   "mobileTypography": {
-    "navMenuSize": "8px",
-    "navSubtitleSize": "8px",
-    "sectionTitleSize": "8px",
-    "bodyTextSize": "8px",
-    "footerTextSize": "8px",
-    "heroTitleSize": "8px",
-    "heroSubtitleSize": "8px"
+    "navMenuSize": "20px",
+    "navSubtitleSize": "12px",
+    "sectionTitleSize": "24px",
+    "bodyTextSize": "15px",
+    "footerTextSize": "14px",
+    "heroTitleSize": "22px",
+    "heroSubtitleSize": "14px"
   },
   "servicesPageContent": {
     "introText": "我們提供多種藝術岩面與塗裝服務，從材質的選擇到最終的呈現，都致力於將歐洲工藝與現代美學結合。",
