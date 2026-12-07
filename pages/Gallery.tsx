@@ -73,13 +73,13 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
     const isSideLayout = textPosition === 'side';
 
     const imageContent = (
-      <div className={`relative group cursor-pointer overflow-hidden ${className}`}>
+      <div className={`relative group ely-gallery-image overflow-hidden ${className}`}>
         <img
           src={image.url}
           alt={image.caption || `Gallery ${index + 1}`}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+          className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out"
         />
         <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         {textPosition !== 'bottom' && textPosition !== 'side' && renderCaption(image, textPosition)}
@@ -152,8 +152,8 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
             }}
           >
             {galleryImages.map((image, index) => (
-              <div key={index} className={textPosition === 'side' ? '' : 'aspect-square'}>
-                {imageElement(image, index, textPosition === 'side' ? '' : '')}
+              <div key={index} className="">
+                {imageElement(image, index, textPosition === 'side' ? '' : 'aspect-square')}
               </div>
             ))}
           </div>
@@ -243,7 +243,7 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
   };
 
   return (
-    <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto animate-fade-in">
+    <div className="ely-inner-page w-full min-h-screen pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto animate-fade-in">
       <style>{`
         @media (max-width: 768px) {
           .gallery-container {
@@ -261,9 +261,9 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
         }
       `}</style>
 
-      <div className="text-center mb-24">
+      <div className="ely-gallery-heading">
         <h2
-          className="font-display tracking-[0.2em] text-primary mb-4"
+          className="ely-page-title font-display text-primary mb-4"
           style={{ fontSize: headerSize }}
         >
           GALLERY
