@@ -5,17 +5,33 @@ import { Page, SiteContent } from './types';
 import { getContent } from './services/storageService';
 import { NavBar } from './components/NavBar';
 import { Footer } from './components/Footer';
+import { PhotoPointer } from './components/StudioMotion';
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
 import { Gallery } from './pages/Gallery'; 
 import { Contact } from './pages/Contact';
 import { Admin } from './pages/Admin';
+import './base.css';
 import './editorial.css';
+import './atelier.css';
 
 // --- MAIN APP COMPONENT ---
+function readRoute() {
+  const [slug, rawDetail = ''] = window.location.hash.slice(1).split('/');
+  const page = Object.values(Page).find(item => item.toLowerCase() === slug) || Page.HOME;
+  try { return {page, detail: decodeURIComponent(rawDetail)}; }
+  catch { return {page, detail: ''}; }
+}
+
 function App() {
-  const [page, setPage] = useState<Page>(Page.HOME);
-  const [content, setContent] = useState<SiteContent>(getContent());
+  const [{page, detail}, setRoute] = useState(readRoute);
+  const setPage = (next: Page) => { window.location.hash = next.toLowerCase(); };
+  useEffect(() => {
+    const update = () => setRoute(readRoute());
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  const [content, setContent] = useState<SiteContent>(getContent);
 
   // Refresh content from storage (e.g. after Admin save)
   const refreshContent = () => {
@@ -27,15 +43,19 @@ function App() {
     window.scrollTo(0, 0);
   }, [page]);
 
+  useEffect(() => {
+    if (page === Page.SERVICES && detail) document.getElementById('service-' + detail)?.scrollIntoView();
+  }, [page, detail]);
+
   const renderPage = () => {
     switch (page) {
       case Page.HOME:
-        return <Home content={content} setPage={setPage} />;
+        return <Home content={content} />;
       case Page.SERVICES:
       case Page.ABOUT: 
         return <Services content={content} setPage={setPage} />;
       case Page.GALLERY: 
-        return <Gallery content={content} />;
+        return <Gallery content={content} detail={detail} />;
       case Page.CONTACT:
         return <Contact content={content} />;
       case Page.ADMIN:
@@ -46,7 +66,7 @@ function App() {
           />
         );
       default:
-        return <Home content={content} setPage={setPage} />;
+        return <Home content={content} />;
     }
   };
 
@@ -66,7 +86,7 @@ function App() {
       style={appStyle}
     >
       {/* Global Background Layer with Feathering */}
-      {content.globalBackgroundImage && (
+      {content.globalBackgroundImage && Number(content.globalBackgroundOpacity ?? 40) > 0 && (
         <div
           className="fixed inset-0 z-0 pointer-events-none"
           style={{
@@ -90,6 +110,7 @@ function App() {
         </main>
 
         <Footer setPage={setPage} content={content} />
+        {page !== Page.ADMIN && <PhotoPointer/>}
       </div>
     </div>
   );

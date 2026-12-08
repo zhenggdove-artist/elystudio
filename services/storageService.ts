@@ -25,7 +25,25 @@ export const getContent = (): SiteContent => {
       });
     }
 
-    return parsed;
+    // Map the original studio photographs to their bundled copies, keeping custom uploads.
+    const images = new Set([
+      ...INITIAL_CONTENT.galleryImages.map(image => image.url),
+      ...INITIAL_CONTENT.services.map(service => service.imageUrl),
+    ]);
+    const localImage = (url: string) => {
+      const match = /^https:\/\/duk\.tw\/(\w+)\.jpg$/.exec(url || '');
+      const local = match && './images/' + match[1] + '.webp';
+      return local && images.has(local) ? local : url;
+    };
+    if (Array.isArray(parsed.galleryImages)) {
+      parsed.galleryImages = parsed.galleryImages.filter((item: any) => item?.url)
+        .map((item: any) => ({...item, url: localImage(item.url)}));
+    }
+    if (Array.isArray(parsed.services)) {
+      parsed.services = parsed.services.map((item: ServiceItem) => ({...item, imageUrl: localImage(item.imageUrl)}));
+    }
+    if (parsed.heroImage) parsed.heroImage = localImage(parsed.heroImage);
+    return {...INITIAL_CONTENT, ...parsed};
   } catch {
     return INITIAL_CONTENT;
   }

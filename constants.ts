@@ -66,7 +66,7 @@ export const INITIAL_CONTENT: SiteContent = {
         "冷瓷釉面 coating +$2,000/坪",
         "無毒純天然礦物岩料"
       ],
-      "imageUrl": "https://duk.tw/F5OtJb.jpg"
+      "imageUrl": "./images/F5OtJb.webp"
     },
     {
       "id": "monet",
@@ -79,7 +79,7 @@ export const INITIAL_CONTENT: SiteContent = {
         "紋理不重複無接縫",
         "美術專業人員施工"
       ],
-      "imageUrl": "https://duk.tw/2J8wfg.jpg"
+      "imageUrl": "./images/2J8wfg.webp"
     },
     {
       "id": "vermeer",
@@ -92,41 +92,41 @@ export const INITIAL_CONTENT: SiteContent = {
         "面層防水，養護容易",
         "客製化的畫面需求"
       ],
-      "imageUrl": "https://duk.tw/kMwOBK.jpg"
+      "imageUrl": "./images/kMwOBK.webp"
     }
   ],
   "galleryImages": [
     {
-      "url": "https://duk.tw/4XMtfQ.jpg",
-      "caption": ""
+      "url": "./images/4XMtfQ.webp",
+      "caption": "深藍岩面與壁龕"
     },
     {
-      "url": "https://duk.tw/dyKwoY.jpg",
-      "caption": ""
+      "url": "./images/dyKwoY.webp",
+      "caption": "窗邊斜光下的灰色肌理"
     },
     {
-      "url": "https://duk.tw/BaSJxu.jpg",
-      "caption": ""
+      "url": "./images/BaSJxu.webp",
+      "caption": "暖色牆面的罩染層次"
     },
     {
-      "url": "https://duk.tw/SwcP8Z.jpg",
-      "caption": ""
+      "url": "./images/SwcP8Z.webp",
+      "caption": "灰岩轉角與門框"
     },
     {
-      "url": "https://duk.tw/EGyPgQ.jpg",
-      "caption": ""
+      "url": "./images/EGyPgQ.webp",
+      "caption": "大理石紋樣板對色"
     },
     {
-      "url": "https://duk.tw/gnHjHS.jpg",
-      "caption": ""
+      "url": "./images/gnHjHS.webp",
+      "caption": "玄關的暖灰岩面"
     },
     {
-      "url": "https://duk.tw/SPrmYk.jpg",
-      "caption": ""
+      "url": "./images/SPrmYk.webp",
+      "caption": "層架旁的金色光影"
     },
     {
-      "url": "https://duk.tw/26r4Ih.jpg",
-      "caption": ""
+      "url": "./images/26r4Ih.webp",
+      "caption": "窗光映在深色岩面"
     }
   ],
   "galleryLayout": "masonry",

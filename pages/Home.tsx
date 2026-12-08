@@ -1,85 +1,86 @@
-import React, { useEffect, useState } from 'react';
-import { Page, SiteContent } from '../types';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useStudioMotion } from '../components/StudioMotion';
+import { SiteContent } from '../types';
 
-interface HomeProps {
-  content: SiteContent;
-  setPage: (page: Page) => void;
-}
+interface HomeProps { content: SiteContent }
+const serial = (index: number) => String(index + 1).padStart(2, '0');
 
-export const Home: React.FC<HomeProps> = ({ content, setPage }) => {
-  const settings = content.heroSettings;
-  const gallery = (content.galleryImages || []).filter(item => item?.url);
+export function Home({ content }: HomeProps) {
   const services = content.services || [];
-  const candidates = [...new Set([content.heroImage, gallery[0]?.url, services[0]?.imageUrl, content.globalBackgroundImage].filter(Boolean))];
-  const [imageIndex, setImageIndex] = useState(0);
-  const firstImage = candidates[0];
-  useEffect(() => { setImageIndex(0); }, [firstImage]);
-  const heroImage = candidates[imageIndex];
-  const number = (index: number) => String(index + 1).padStart(2, '0');
-  const titleSize = settings?.titleFontSize || '24px';
-  const subtitleSize = settings?.subtitleFontSize || '14px';
-  const bodySize = content.globalTypography?.bodyTextSize || '16px';
+  const gallery = (content.galleryImages || []).filter(image => image?.url);
+  const slides = [
+    ...(content.heroImage ? [{ image: content.heroImage, caption: content.siteTitle }] : []),
+    ...[...services.slice(1, 2), ...services.slice(0, 1), ...services.slice(2)]
+      .filter(item => item.imageUrl).map(item => ({ image: item.imageUrl, caption: item.title })),
+  ];
+  if (!slides.length) slides.push(...gallery.map(item => ({ image: item.url, caption: item.caption || '空間作品' })));
+  const home = useStudioMotion();
+  const [{slide, previous, direction}, setFrame] = useState({slide:0, previous:-1, direction:1});
+  const touchStart = useRef<{x:number; y:number} | null>(null);
+  const swiped = useRef(false);
+  const active = slides[slide % (slides.length || 1)];
+  const step = (by: number) => setFrame(frame => ({slide:(frame.slide + by + slides.length) % slides.length, previous:frame.slide, direction:by}));
+  const brand = (content.siteTitle || content.logoTitle).trim().split(/\s+/);
+  const aboutImage = gallery[4] || gallery[0];
+  const settings = content.heroSettings;
   return (
-    <div className="ely-home">
-      <section className="ely-hero ely-wrap" aria-labelledby="ely-hero-title">
-        <div className="ely-hero-top">
-          <div className="ely-hero-kicker ely-reveal"><span>ART &amp; MATERIAL</span><span>藝術岩面・空間塗裝</span></div>
-          <h1 id="ely-hero-title" className="ely-wordmark ely-reveal">{content.siteTitle || content.logoTitle}</h1>
-          <div className="ely-hero-intro ely-reveal">
-            <p className="ely-hero-subtitle" style={{fontSize: 'max(13px, ' + subtitleSize + ')', marginTop: settings?.subtitleVerticalOffset}}>{content.heroSubtitle}</p>
-            <div>
-              <p className="ely-hero-statement" style={{fontSize: 'clamp(16px, ' + titleSize + ', 40px)', marginTop: settings?.titleVerticalOffset}}>{content.heroTitle?.trim()}</p>
-              <p className="ely-body ely-description" style={{fontSize: 'max(14px, ' + bodySize + ')'}}>{content.heroDescription}</p>
+    <div className="atelier" ref={home}>
+      <section className="cover ely-wrap" aria-labelledby="cover-title">
+        <div className="cover-intro">
+          <p className="overline"><i/> 伊萊藝術空間製造所</p>
+          <h1 id="cover-title" className="cover-type" aria-label={content.siteTitle || content.logoTitle}>{brand[0]}{' '}<span>{brand.slice(1).join(' ')}</span></h1>
+          <p className="cover-cn">藝術岩面・手工塗裝</p>
+          <p className="cover-copy" style={{fontSize: settings?.subtitleFontSize}}>{content.heroSubtitle}</p>
+          <a className="studio-link" href="#materials" onClick={e => { e.preventDefault(); document.getElementById('materials')?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); }}>探索岩面系列 <ArrowDown size={16}/></a>
+        </div>
+        {active && <figure className="cover-frame">
+          <div className="cover-image" data-workshop-view={!content.heroImage && active.image === services[1]?.imageUrl ? "monet" : undefined}>
+            {slides[previous] && <img className="previous-plate" src={slides[previous].image} alt="" aria-hidden="true"/>}
+            <div className="cover-plate" key={active.image} data-direction={direction} data-changing={previous >= 0}>
+            <img onLoad={event => { event.currentTarget.parentElement!.dataset.loaded = ''; }} src={active.image} alt={active.caption} fetchPriority="high" style={{objectPosition: (settings?.imagePositionX || '50') + '% ' + (settings?.imagePositionY || '50') + '%',transform: 'scale(' + Math.max(1, Number(settings?.imageScale || 100)/100) + ')'}}/>
             </div>
+            {slides.length > 1 && <button type="button" className="cover-step" aria-label="查看下一張工藝照片" data-photo-action="" data-arrow-cursor=""
+              onTouchStart={event => { swiped.current = false; touchStart.current = {x:event.touches[0].clientX, y:event.touches[0].clientY}; }}
+              onTouchCancel={() => { touchStart.current = null; }}
+              onTouchEnd={event => {
+                if (!touchStart.current) return;
+                const dx = event.changedTouches[0].clientX - touchStart.current.x;
+                const dy = event.changedTouches[0].clientY - touchStart.current.y;
+                touchStart.current = null;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                  swiped.current = true;
+                  step(dx < 0 ? 1 : -1);
+                }
+              }}
+              onClick={event => { if (!swiped.current || event.detail === 0) step(1); swiped.current = false; }}
+              onPointerDown={event => { if (event.pointerType !== 'touch') swiped.current = false; }}
+            />}
+            {!!Number(settings?.overlayOpacity) && <span className="cover-overlay" style={{opacity: Number(settings.overlayOpacity)/100}}/>}
           </div>
-          <div className="ely-hero-actions" style={{marginTop: settings?.buttonVerticalOffset || '24px'}}>
-            <button type="button" className="ely-link" onClick={() => setPage(Page.SERVICES)}>探索岩面 <ArrowUpRight size={17} aria-hidden="true"/></button>
-            <a className="ely-scroll" href="#ely-collections">SCROLL TO EXPLORE <ArrowDown size={15} aria-hidden="true"/></a>
-          </div>
-        </div>
-        <figure className="ely-hero-figure">
-          <div className="ely-hero-photo">
-            {heroImage && <img key={heroImage} src={heroImage} alt="ELY MURAL 藝術岩面作品" fetchPriority="high" decoding="async" onError={() => setImageIndex(i => i + 1)} style={{objectPosition: (settings?.imagePositionX || '50') + '% ' + (settings?.imagePositionY || '50') + '%', transform: 'scale(' + Math.max(1, (parseFloat(settings?.imageScale || '100') || 100) / 100) + ')'}}/>}
-            {heroImage && <div className="ely-photo-overlay" style={{opacity: Math.min(1, Math.max(0, (parseFloat(settings?.overlayOpacity || '0') || 0) / 100))}}/>}
-          </div>
-          <figcaption className="ely-photo-caption"><span>ELY MURAL ART STUDIO</span><span>01 / MATERIAL STUDIES</span></figcaption>
-        </figure>
+          <figcaption className="cover-caption"><div aria-live="polite"><small>ATELIER VIEW</small><span>{active.caption}</span></div>
+          {slides.length > 1 && <div className="slide-controls"><button onClick={() => step(-1)} aria-label="上一張工藝照片"><ChevronLeft size={16}/></button><span>{serial(slide)} / {serial(slides.length-1)}</span><button onClick={() => step(1)} aria-label="下一張工藝照片"><ChevronRight size={16}/></button></div>}</figcaption>
+        </figure>}
       </section>
-
-      <section id="ely-collections" className="ely-wrap ely-section">
-        <div className="ely-section-heading">
-          <div><div className="ely-eyebrow">01 / COLLECTIONS</div><h2 className="ely-display">Surfaces<span>.</span></h2></div>
-          <div className="ely-section-aside"><p className="ely-body">藝術岩面系列</p><button type="button" className="ely-link" onClick={() => setPage(Page.SERVICES)}>完整服務 <ArrowUpRight size={17} aria-hidden="true"/></button></div>
-        </div>
-        <div className="ely-collections">
-          {services.map((service, index) => (
-            <button type="button" key={service.id} className="ely-collection" onClick={() => setPage(Page.SERVICES)}>
-              <span className="ely-collection-photo"><img src={service.imageUrl} alt={service.title} loading="lazy" decoding="async"/></span>
-              <span className="ely-collection-meta"><span className="ely-eyebrow">{number(index)} / MATERIAL</span><ArrowUpRight size={22} aria-hidden="true"/></span>
-              <span className="ely-collection-title">{service.title}</span>
-              <span className="ely-body ely-collection-copy">{service.description}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="ely-wrap ely-section ely-about">
-        <div className="ely-about-copy">
-          <div className="ely-eyebrow">02 / {content.philosophyTitle}</div>
-          <h2 className="ely-display">Art in<br/>everyday life<span>.</span></h2>
-          <p className="ely-body" style={{fontSize: 'max(15px, ' + bodySize + ')'}}>{content.aboutText}</p>
-          <button type="button" className="ely-link" onClick={() => setPage(Page.SERVICES)}>了解工藝與流程 <ArrowUpRight size={17} aria-hidden="true"/></button>
-        </div>
-        {(gallery[1] || gallery[0]) && <figure className="ely-about-photo"><img src={(gallery[1] || gallery[0]).url} alt={(gallery[1] || gallery[0]).caption || '藝術岩面與空間細節'} loading="lazy" decoding="async"/><figcaption className="ely-photo-caption"><span>ART IN SPACE</span><span>02</span></figcaption></figure>}
-      </section>
-
-      {gallery.length > 0 && <section className="ely-wrap ely-section">
-        <div className="ely-section-heading"><div><div className="ely-eyebrow">03 / PORTFOLIO</div><h2 className="ely-display">Selected works<span>.</span></h2></div><button type="button" className="ely-link" onClick={() => setPage(Page.GALLERY)}>瀏覽所有作品 <ArrowUpRight size={17} aria-hidden="true"/></button></div>
-        <div className="ely-work-grid">
-          {gallery.slice(0, 4).map((item, index) => <button type="button" key={item.url + index} className="ely-work" onClick={() => setPage(Page.GALLERY)}><span className="ely-work-photo"><img src={item.url} alt={item.caption || '藝術岩面作品 ' + number(index)} loading="lazy" decoding="async"/></span><span className="ely-photo-caption"><span>{item.caption || 'SELECTED WORK / ' + number(index)}</span><ArrowUpRight size={15} aria-hidden="true"/></span></button>)}
-        </div>
+      {services.length > 0 && <section id="materials" className="material-section ely-wrap">
+        <div className="section-title"><div><p className="overline"><i/> 材質系列</p><h2>Material library</h2></div><a className="studio-link" href="#services">服務與工法 <ArrowUpRight size={16}/></a></div>
+        <div className="material-list">{services.map((service) => {
+          const [name,...rest] = service.title.split(' ');
+          return <a href={'#services/' + encodeURIComponent(service.id)} className="material-card" key={service.id}>
+            <div className="material-image" data-photo-action={name + "　↗"}><img src={service.imageUrl} alt={service.title} loading="lazy"/></div>
+            <div className="material-label"><div><span>{rest.join(' ')}</span><h3>{name}</h3></div><ArrowUpRight size={21}/></div>
+          </a>
+        })}</div>
+      </section>}
+      <section className="studio-section"><div className="ely-wrap studio-grid">
+        {aboutImage && <figure><img src={aboutImage.url} alt={aboutImage.caption || '工作室岩面細節'} loading="lazy"/></figure>}
+        <div><p className="overline"><i/> 工作室理念</p><h2>手工留痕，<br/>讓空間說話。</h2><p className="studio-text">{content.aboutText}</p>
+          <details><summary>{content.philosophyTitle || '創作理念'} <span>＋</span></summary><p className="studio-text">{content.heroTitle?.trim()}</p><p className="studio-text">{content.heroDescription}</p></details></div>
+      </div></section>
+      {gallery.length > 0 && <section className="works-section ely-wrap">
+        <div className="section-title"><div><p className="overline"><i/> 空間作品</p><h2>Selected works</h2></div><a href="#gallery" className="studio-link">完整作品集 <ArrowRight size={16}/></a></div>
+        <div className="work-pair">{gallery.slice(0,2).map((item,i) => <a key={item.url+i} href={'#gallery/'+(i+1)}><img data-photo-action="放大作品　↗" src={item.url} alt={item.caption || '空間作品 '+serial(i)} loading="lazy"/><span>{item.caption || '作品 '+serial(i)} <ArrowUpRight size={15}/></span></a>)}</div>
       </section>}
     </div>
   );
-};
+}

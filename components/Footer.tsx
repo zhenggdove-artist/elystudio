@@ -6,7 +6,7 @@ export const Footer: React.FC<FooterProps> = ({ setPage, content }) => (
   <footer className="ely-footer">
     <div className="ely-wrap">
       <div className="ely-footer-top">
-        <div><div className="ely-eyebrow">04 / CONTACT</div><h2 className="ely-display">Let's make<br/>space<span>.</span></h2><p className="ely-body">將藝術帶入日常</p></div>
+        <div><div className="ely-eyebrow">預約諮詢</div><h2 className="ely-display">Let’s talk.</h2><p className="ely-body">告訴我們牆面的位置、尺寸，以及你喜歡的肌理。</p></div>
         <button type="button" className="ely-footer-cta" onClick={() => setPage(Page.CONTACT)}>預約藝術岩面 <ArrowUpRight size={22} aria-hidden="true"/></button>
       </div>
       <div className="ely-footer-links">

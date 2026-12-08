@@ -1392,7 +1392,7 @@ export const GALLERY_IMAGES = INITIAL_CONTENT.galleryImages;
               <div>
                 <label className="block text-xs text-secondary mb-2">Formspree Form ID</label>
                 <input
-                  className="w-full p-4 bg-white border border-line focus:border-primary outline-none font-mono text-sm"
+                  className="w-full p-4 bg-white border border-line focus:border-primary outline-none font-sans text-sm"
                   value={content.formspreeId || ''}
                   onChange={(e) => handleTextChange('formspreeId', e.target.value)}
                   placeholder="例如: abc123def"

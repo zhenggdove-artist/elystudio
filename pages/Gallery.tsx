@@ -1,15 +1,34 @@
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { SiteContent, GalleryImage } from '../types';
 
 interface GalleryProps {
   content: SiteContent;
+  detail: string;
 }
 
-export const Gallery: React.FC<GalleryProps> = ({ content }) => {
+export const Gallery: React.FC<GalleryProps> = ({ content, detail }) => {
   const headerSize = content?.globalTypography?.sectionTitleSize || '24px';
   const subSize = content?.globalTypography?.bodyTextSize || '16px';
   const galleryImages = content?.galleryImages || [];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const activeIndex = Number(detail) - 1;
+  const current = Number.isInteger(activeIndex) ? galleryImages[activeIndex] : undefined;
+  const active = !!current;
+  const openImage = (index: number) => { window.location.hash = 'gallery/' + (index + 1); };
+  const close = () => { window.location.replace('#gallery'); };
+  const step = (direction: number) => {
+    const next = (activeIndex + direction + galleryImages.length) % galleryImages.length;
+    window.location.replace('#gallery/' + (next + 1));
+  };
+  useEffect(() => {
+    if (!active) { dialog.current?.close(); return; }
+    dialog.current?.showModal();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [active]);
   const desktopLayout = content?.galleryLayout || 'masonry';
   const mobileLayout = content?.mobileGalleryLayout || 'single';
   const textPosition = content?.galleryTextPosition || 'bottom';
@@ -83,6 +102,7 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
         />
         <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         {textPosition !== 'bottom' && textPosition !== 'side' && renderCaption(image, textPosition)}
+        <button data-photo-action="放大作品　＋" className="zoom-trigger" type="button" aria-label={'放大作品・' + (image.caption || (index + 1))} onClick={() => openImage(index)}/>
       </div>
     );
 
@@ -262,20 +282,28 @@ export const Gallery: React.FC<GalleryProps> = ({ content }) => {
       `}</style>
 
       <div className="ely-gallery-heading">
-        <h2
+        <h1
           className="ely-page-title font-display text-primary mb-4"
           style={{ fontSize: headerSize }}
         >
-          GALLERY
-        </h2>
+          Gallery
+        </h1>
         <p
           className="font-serif text-secondary italic"
           style={{ fontSize: subSize }}
         >
-          Selected Works
+          空間作品集・點選照片放大
         </p>
       </div>
 
+      <dialog className="art-dialog" ref={dialog} aria-label="作品大圖" onCancel={event => { event.preventDefault(); close(); }}
+        onKeyDown={event => { if (event.key === 'ArrowRight') step(1); if (event.key === 'ArrowLeft') step(-1); }}>
+        {current && <><header><span>空間作品集</span><button aria-label="關閉大圖" onClick={close}><X/></button></header>
+          <img src={current.url} alt={current.caption || '藝術岩面作品'}/>
+          <footer><button aria-label="上一件作品" onClick={() => step(-1)}><ArrowLeft/></button>
+            <span aria-live="polite">{activeIndex+1} / {galleryImages.length}　{current.caption}</span>
+            <button aria-label="下一件作品" onClick={() => step(1)}><ArrowRight/></button></footer></>}
+      </dialog>
       {/* Desktop Layout */}
       <div className="hidden md:block gallery-container w-full">
         {renderGalleryLayout(desktopLayout)}

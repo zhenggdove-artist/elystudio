@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { RollingLabel } from './StudioMotion';
 import { Page, SiteContent } from '../types';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
@@ -28,7 +29,7 @@ export const NavBar: React.FC<NavBarProps> = ({ currentPage, setPage, content })
   }, [isOpen]);
   const renderLink = (item: typeof navItems[number], mobile = false) => (
     <button key={item.value} type="button" className={'ely-nav-link' + (item.value === Page.CONTACT ? ' ely-nav-cta' : '')} aria-current={currentPage === item.value ? 'page' : undefined} onClick={() => handleNav(item.value)}>
-      <span className="ely-nav-label" style={{fontSize: mobile ? 'max(20px, ' + (content.mobileTypography?.navMenuSize || '20px') + ')' : 'max(12px, ' + (content.globalTypography?.navMenuSize || '12px') + ')'}}>{item.label}</span>
+      <span className="ely-nav-label" style={{fontSize: mobile ? 'max(20px, ' + (content.mobileTypography?.navMenuSize || '20px') + ')' : 'max(12px, ' + (content.globalTypography?.navMenuSize || '12px') + ')'}}><RollingLabel text={item.label}/></span>
       <span className="ely-nav-sub" style={{fontSize: mobile ? 'max(12px, ' + (content.mobileTypography?.navSubtitleSize || '12px') + ')' : 'max(11px, ' + (content.globalTypography?.navSubtitleSize || '11px') + ')'}}>{item.sub}</span>
       {item.value === Page.CONTACT && <ArrowUpRight size={16} aria-hidden="true"/>}
     </button>

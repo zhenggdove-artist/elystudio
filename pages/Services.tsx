@@ -58,7 +58,8 @@ export const Services: React.FC<ServicesProps> = ({ content, setPage }) => {
 
       {/* Header */}
       <div className="px-6 md:px-12 max-w-[1440px] mx-auto mb-24 md:mb-32">
-        <h1 className="ely-page-title font-display text-primary mb-6">SERVICES</h1>
+        <h1 className="ely-page-title font-display text-primary mb-6">Surfaces</h1>
+        <p className="overline mb-4"><i/> 藝術岩面與施工服務</p>
         <p className="font-serif text-secondary max-w-xl leading-relaxed">
           <span className="md:hidden" style={{ fontSize: mobileTypo.introSize }}>
             {pageContent.introText}
@@ -72,7 +73,7 @@ export const Services: React.FC<ServicesProps> = ({ content, setPage }) => {
       {/* Service List - Zig Zag Layout */}
       <div className="w-full">
         {content.services.map((service, index) => (
-          <div key={service.id} className="group border-t border-line">
+          <div key={service.id} id={"service-" + service.id} className="group scroll-mt-20 border-t border-line">
             <div className="max-w-[1440px] mx-auto">
               <div className={`grid md:grid-cols-2 gap-0 min-h-[60vh]`}>
                 {/* Text Section */}

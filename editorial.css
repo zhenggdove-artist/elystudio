@@ -1,12 +1,12 @@
 /* ELY editorial system. Uses existing theme variables, not a third-party theme. */
-:root{--ely-gutter:clamp(20px,4.5vw,80px);--ely-serif:Georgia,"Noto Serif TC",serif;--ely-sans:"Noto Sans HK",Arial,sans-serif}
+:root{--ely-gutter:clamp(20px,4.5vw,80px);--ely-latin:"Work Sans","Helvetica Neue",Arial;--ely-sans:var(--ely-latin),"Microsoft JhengHei",sans-serif;--ely-text:var(--ely-latin),"Noto Serif TC",PMingLiU,serif}
 .ely-wrap{width:100%;max-width:1600px;margin-inline:auto;padding-inline:var(--ely-gutter)}
 .ely-public{color:var(--color-primary)}
 .ely-public button,.ely-header button,.ely-footer button{text-align:inherit}
 .ely-public :focus-visible,.ely-header :focus-visible,.ely-footer :focus-visible{outline:2px solid var(--color-accent);outline-offset:5px}
 .ely-header{position:fixed;inset:0 0 auto;z-index:50;color:var(--color-primary);background:var(--color-background);border-bottom:1px solid var(--color-line);font-family:var(--ely-sans)}
 .ely-nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.ely-brand{display:flex;flex-direction:column;gap:2px;line-height:1.05;text-align:left;font-size:22px;font-weight:500;letter-spacing:-.035em}
+.ely-brand{display:flex;flex-direction:column;gap:2px;line-height:1.05;text-align:left;font-size:22px;font-weight:500;letter-spacing:.10em}
 .ely-brand small{font-size:10px;letter-spacing:.14em;font-weight:400;text-transform:uppercase}
 .ely-desktop-nav{display:flex;align-items:center;gap:clamp(18px,3vw,54px)}
 .ely-nav-link{display:inline-flex;align-items:center;gap:7px;position:relative;white-space:nowrap;min-height:44px}
@@ -19,9 +19,9 @@
 .ely-hero{padding-top:clamp(112px,12vw,180px)}
 .ely-hero-kicker,.ely-photo-caption,.ely-eyebrow,.ely-scroll,.ely-footer-bottom{font-family:var(--ely-sans);font-size:11px;font-weight:400;letter-spacing:.09em;text-transform:uppercase}
 .ely-hero-kicker{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--color-line)}
-.ely-wordmark{font-family:var(--ely-serif);font-weight:400;font-size:clamp(48px,13.5vw,214px);letter-spacing:-.075em;line-height:.94;margin:clamp(18px,3vw,50px) 0 clamp(24px,4vw,62px);overflow-wrap:anywhere}
+.ely-wordmark{font-family:var(--ely-text);font-weight:400;font-size:clamp(48px,13.5vw,214px);letter-spacing:.1em;line-height:.94;margin:clamp(18px,3vw,50px) 0 clamp(24px,4vw,62px);overflow-wrap:anywhere}
 .ely-hero-intro{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(24px,7vw,130px);align-items:start}
-.ely-hero-subtitle,.ely-body,.ely-hero-statement{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Noto Serif TC",serif;line-height:1.95}
+.ely-hero-subtitle,.ely-body,.ely-hero-statement{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--ely-text);line-height:1.95}
 .ely-hero-subtitle{max-width:25ch;color:var(--color-secondary)}
 .ely-hero-statement{max-width:37ch;font-weight:400}
 .ely-body{font-size:15px;color:var(--color-secondary)}
@@ -39,7 +39,7 @@
 .ely-section{padding-top:clamp(76px,11vw,180px);scroll-margin-top:105px}
 .ely-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-top:1px solid var(--color-line);padding-top:20px;margin-bottom:clamp(22px,4vw,60px)}
 .ely-eyebrow{display:block;margin-bottom:16px;color:var(--color-secondary)}
-.ely-display{font-family:var(--ely-serif);font-size:clamp(44px,7.8vw,120px);letter-spacing:-.06em;line-height:.98;font-weight:400;overflow-wrap:anywhere}
+.ely-display{font-family:var(--ely-text);font-size:clamp(44px,7.8vw,120px);letter-spacing:.04em;line-height:.98;font-weight:400;overflow-wrap:anywhere}
 .ely-display span{color:var(--color-accent)}
 .ely-section-aside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .ely-collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px)}
@@ -49,7 +49,7 @@
 .ely-collection:hover img,.ely-work:hover img{transform:scale(1.045)}
 .ely-collection-meta{display:flex;justify-content:space-between;align-items:center;padding-top:17px}
 .ely-collection-meta .ely-eyebrow{margin:0}
-.ely-collection-title{font-family:"Noto Serif TC",serif;font-weight:500;font-size:clamp(20px,2.1vw,32px);line-height:1.45;margin:10px 0}
+.ely-collection-title{font-family:var(--ely-text);font-weight:500;font-size:clamp(20px,2.1vw,32px);line-height:1.45;margin:10px 0}
 .ely-collection-copy{font-size:14px}
 .ely-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,8vw,120px);align-items:center}
 .ely-about-copy{border-top:1px solid var(--color-line);padding-top:20px}
@@ -73,10 +73,10 @@
 .ely-footer-links a,.ely-footer-links button{display:inline-flex;align-items:center;gap:5px;font-size:14px;min-height:32px}
 .ely-footer-links a:hover,.ely-footer-links button:hover{text-decoration:underline;text-underline-offset:4px}
 .ely-footer-bottom{border-top:1px solid currentColor;display:flex;justify-content:space-between;gap:16px;padding-top:22px}
-.ely-public .ely-page-title{font-family:var(--ely-serif);font-size:clamp(48px,9vw,138px)!important;letter-spacing:-.065em;line-height:.95;font-weight:400}
+.ely-public .ely-page-title{font-family:var(--ely-text);font-size:clamp(48px,9vw,138px)!important;letter-spacing:.035em;line-height:.95;font-weight:400}
 .ely-public .ely-inner-page{padding-top:clamp(128px,14vw,200px)}
 .ely-public .ely-gallery-heading{text-align:left;border-bottom:1px solid var(--color-line);padding-bottom:24px;margin-bottom:clamp(30px,6vw,90px)}
-.ely-public .ely-service-title{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,42px)!important;font-weight:400}
+.ely-public .ely-service-title{font-family:var(--ely-text);font-size:clamp(24px,3vw,42px)!important;font-weight:400}
 .ely-public .ely-gallery-image{cursor:auto}
 .ely-public .ely-gallery-image img{filter:none}
 .ely-public .ely-reservation-form input,.ely-public .ely-reservation-form textarea{font-size:16px}

@@ -83,7 +83,7 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
           onClick={() => setSubmitted(false)} 
           className="text-xs tracking-widest border-b border-primary pb-1 hover:text-accent transition-colors"
         >
-          SEND ANOTHER MESSAGE
+          填寫另一筆需求
         </button>
       </div>
     );
@@ -96,12 +96,13 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
         {/* Info */}
         <div className="md:col-span-5 space-y-12">
           <div>
-            <h2 
+            <h1 
               className="ely-page-title font-display text-primary mb-8"
               style={{ fontSize: headerSize }}
             >
-              CONTACT
-            </h2>
+              Contact
+            </h1>
+            <p className="overline mb-4"><i/> 預約藝術岩面諮詢</p>
             <div className="w-12 h-px bg-primary mb-8"></div>
             <p 
               className="font-serif text-secondary leading-loose whitespace-pre-wrap"
@@ -112,7 +113,7 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
           </div>
 
           <div className="space-y-4">
-             <h3 className="font-bold text-primary font-sans text-xs tracking-widest uppercase">Process</h3>
+             <h3 className="font-bold text-primary font-sans text-xs tracking-widest uppercase">預約流程</h3>
              <ul className="space-y-4 font-serif text-secondary leading-relaxed" style={{ fontSize: bodySize }}>
                <li>01. 填寫預約表單</li>
                <li>02. 提供現場牆面照片與尺寸 (Line/Email)</li>
@@ -191,12 +192,13 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
 
             <div className="space-y-4">
               <label className="block text-xs tracking-widest text-secondary uppercase">
-                Collection
+                希望施作的岩面系列
               </label>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                  {['Marble', 'Monet', 'Vermeer', 'Other'].map((type) => (
                    <button
                      key={type}
+                     aria-pressed={formData.surfaceType === type}
                      type="button"
                      onClick={() => setFormData(prev => ({ ...prev, surfaceType: type }))}
                      className={`py-3 text-sm border font-serif transition-all duration-300 ${formData.surfaceType === type ? 'border-primary bg-primary text-white' : 'border-line text-secondary hover:border-primary'}`}
@@ -233,7 +235,7 @@ export const Contact: React.FC<ContactProps> = ({ content }) => {
                 disabled={isSubmitting}
                 className="group flex items-center gap-4 bg-primary text-white px-12 py-4 tracking-widest text-xs hover:bg-accent transition-colors duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span>{isSubmitting ? 'SENDING...' : 'SUBMIT REQUEST'}</span>
+                <span>{isSubmitting ? '送出中…' : '送出預約需求'}</span>
                 {!isSubmitting && (
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 )}
